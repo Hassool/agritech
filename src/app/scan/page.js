@@ -6,8 +6,8 @@ import dynamic from "next/dynamic";
 import { Camera, RefreshCw, Loader2, XCircle } from "lucide-react";
 import { useLanguage } from "@/lib/LanguageContext";
 
-// Dynamically import QrReader to prevent SSR issues
-const QrReader = dynamic(() => import("react-qr-reader").then((mod) => mod.QrReader), {
+// Dynamically import Scanner to prevent SSR issues
+const Scanner = dynamic(() => import("@yudiel/react-qr-scanner").then((mod) => mod.Scanner), {
   ssr: false,
   loading: () => (
     <div className="absolute inset-0 flex items-center justify-center bg-forest-900/10">
@@ -89,10 +89,24 @@ export default function ScanPage() {
              </button>
           </div>
         ) : scanning ? (
-          <QrReader
-            onResult={handleScan}
+          <Scanner
+            onScan={(result) => {
+              if (result && result.length > 0) {
+                handleScan({ text: result[0].rawValue });
+              }
+            }}
+            onError={(error) => {
+              if (error) handleScan(null, error);
+            }}
             constraints={{ facingMode: "environment" }}
-            videoStyle={{ width: "100%", height: "100%", objectFit: "cover" }}
+            styles={{
+              container: { width: "100%", height: "100%" },
+              video: { width: "100%", height: "100%", objectFit: "cover" }
+            }}
+            components={{
+              audio: false,
+              finder: false,
+            }}
           />
         ) : (
 
