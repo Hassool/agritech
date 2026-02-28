@@ -41,6 +41,14 @@ export async function DELETE(req, { params }) {
     }
 
     await connectDB();
+    
+    // Anonymize associated data before deletion
+    const Comment = (await import("@/models/Comment")).default;
+    const Visit = (await import("@/models/Visit")).default;
+    
+    await Comment.updateMany({ user: id }, { $set: { user: null } });
+    await Visit.updateMany({ user: id }, { $set: { user: null } });
+
     const user = await User.findByIdAndDelete(id);
     
     if (!user) {

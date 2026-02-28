@@ -57,9 +57,12 @@ export async function DELETE(req, { params }) {
       return NextResponse.json({ message: "Tree not found" }, { status: 404 });
     }
 
-    // Also delete associated instants
+    // Also delete associated data
     await Instant.deleteMany({ tree: id });
-
+    const Visit = (await import("@/models/Visit")).default;
+    const Comment = (await import("@/models/Comment")).default;
+    await Visit.deleteMany({ tree: id });
+    await Comment.deleteMany({ tree: id });
 
     return NextResponse.json({ message: "Tree deleted" });
   } catch (error) {

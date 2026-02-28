@@ -105,7 +105,9 @@ export default function AdminVisitsPage() {
                            <User size={14} />
                         </div>
                         <div>
-                          <p className="text-xs font-bold text-gray-700">{visit.user?.name || t("guestUser")}</p>
+                          <p className="text-xs font-bold text-gray-700">
+                            {visit.user?.name || (visit.visitorId !== "anonymous" ? t("deletedAccount") : t("guestUser"))}
+                          </p>
                           <p className="text-[10px] font-mono text-gray-400 truncate max-w-[100px]" title={visit.visitorId}>
                             {visit.visitorId.slice(0, 8)}...
                           </p>

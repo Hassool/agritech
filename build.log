@@ -1,0 +1,56 @@
+
+> agritech@1.0.0 build
+> next build
+
+⚠ `images.domains` is deprecated in favor of `images.remotePatterns`. Please update next.config.mjs to protect your application from malicious users.
+▲ Next.js 16.1.6 (Turbopack)
+- Environments: .env.local
+
+⚠ The "middleware" file convention is deprecated. Please use "proxy" instead. Learn more: https://nextjs.org/docs/messages/middleware-to-proxy
+  Creating an optimized production build ...
+
+> Build error occurred
+Error: Turbopack build failed with 2 errors:
+./src/app/scan/page.js
+Module not found: Can't resolve '@yudiel/react-qr-scanner'
+
+
+Import traces:
+  Client Component Browser:
+    ./src/app/scan/page.js [Client Component Browser]
+    ./src/app/scan/page.js [Server Component]
+
+  Client Component SSR:
+    ./src/app/scan/page.js [Client Component SSR]
+    ./src/app/scan/page.js [Server Component]
+
+https://nextjs.org/docs/messages/module-not-found
+
+
+./src/app/scan/page.js:10:31
+Module not found: Can't resolve '@yudiel/react-qr-scanner'
+[0m [90m  8 |[39m
+ [90m  9 |[39m [90m// Dynamically import Scanner to prevent SSR issues[39m
+[31m[1m>[22m[39m[90m 10 |[39m [36mconst[39m [33mScanner[39m [33m=[39m dynamic(() [33m=>[39m [36mimport[39m([32m"@yudiel/react-qr-scanner"[39m)[33m.[39mthen((mod) [33m=>[39m mod[33m.[39m[33mScanner[39m)[33m,[39m {
+ [90m    |[39m                               [31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m
+ [90m 11 |[39m   ssr[33m:[39m [36mfalse[39m[33m,[39m
+ [90m 12 |[39m   loading[33m:[39m () [33m=>[39m (
+ [90m 13 |[39m     [33m<[39m[33mdiv[39m className[33m=[39m[32m"absolute inset-0 flex items-center justify-center bg-forest-900/10"[39m[33m>[39m[0m
+
+
+
+Import traces:
+  Client Component Browser:
+    ./src/app/scan/page.js [Client Component Browser]
+    ./src/app/scan/page.js [Server Component]
+
+  Client Component SSR:
+    ./src/app/scan/page.js [Client Component SSR]
+    ./src/app/scan/page.js [Server Component]
+
+https://nextjs.org/docs/messages/module-not-found
+
+
+    at <unknown> (https://nextjs.org/docs/messages/module-not-found)
+    at <unknown> (./src/app/scan/page.js:10:31)
+    at <unknown> (https://nextjs.org/docs/messages/module-not-found)

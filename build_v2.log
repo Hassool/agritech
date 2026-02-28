@@ -1,0 +1,58 @@
+
+> agritech@1.0.0 build
+> next build
+
+⚠ `images.domains` is deprecated in favor of `images.remotePatterns`. Please update next.config.mjs to protect your application from malicious users.
+▲ Next.js 16.1.6 (Turbopack)
+- Environments: .env.local
+
+⚠ The "middleware" file convention is deprecated. Please use "proxy" instead. Learn more: https://nextjs.org/docs/messages/middleware-to-proxy
+  Creating an optimized production build ...
+✓ Compiled successfully in 4.9s
+  Running TypeScript ...
+  Collecting page data using 11 workers ...
+  Generating static pages using 11 workers (0/19) ...
+  Generating static pages using 11 workers (4/19) 
+  Generating static pages using 11 workers (9/19) 
+  Generating static pages using 11 workers (14/19) 
+✓ Generating static pages using 11 workers (19/19) in 255.0ms
+  Finalizing page optimization ...
+
+Route (app)
+┌ ○ /
+├ ○ /_not-found
+├ ○ /account
+├ ƒ /api/admin/visits
+├ ƒ /api/admin/visits/[id]
+├ ƒ /api/analytics
+├ ƒ /api/auth/[...nextauth]
+├ ƒ /api/auth/register
+├ ƒ /api/comments/[id]
+├ ƒ /api/history
+├ ƒ /api/instants/[id]/comments
+├ ƒ /api/trees
+├ ƒ /api/trees/[id]
+├ ƒ /api/trees/[id]/comments
+├ ƒ /api/trees/[id]/export
+├ ƒ /api/trees/[id]/instants
+├ ƒ /api/trees/[id]/visits
+├ ƒ /api/upload
+├ ƒ /api/users
+├ ƒ /api/users/[id]
+├ ƒ /api/users/profile
+├ ○ /dashboard
+├ ○ /dashboard/visits
+├ ○ /history
+├ ○ /login
+├ ○ /register
+├ ○ /scan
+├ ○ /trees
+├ ƒ /trees/[id]
+└ ƒ /trees/[id]/records
+
+
+ƒ Proxy (Middleware)
+
+○  (Static)   prerendered as static content
+ƒ  (Dynamic)  server-rendered on demand
+

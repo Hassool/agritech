@@ -250,7 +250,7 @@ function TopLevelComment({ comment, replies, session, replyTo, setReplyTo, onDel
         <div className="flex-1 min-w-0 space-y-0.5">
           <div className="flex items-center justify-between">
             <div className="flex items-center gap-2 flex-wrap">
-              <span className="text-sm font-bold text-forest-900">{comment.user?.name}</span>
+              <span className="text-sm font-bold text-forest-900">{comment.user?.name || t("deletedAccount")}</span>
               <span className="text-[10px] text-gray-400 font-medium">
                 {new Date(comment.createdAt).toLocaleDateString()}
               </span>

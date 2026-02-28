@@ -148,6 +148,7 @@ export const translations = {
     vibrantGreen: "Vert éclatant, etc.",
     notesPlaceholder: "Notes sur l'état actuel...",
     mustBePositive: "La valeur doit être supérieure à 0",
+    deletedAccount: "Compte supprimé",
 
     // Comments
     discussion: "Discussion",
