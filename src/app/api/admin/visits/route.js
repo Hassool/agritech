@@ -13,7 +13,7 @@ export async function GET() {
     await connectDB();
     const visits = await Visit.find()
       .populate("tree", "species locationName")
-      .populate("user", "name image")
+      .populate("user", "name")
       .sort({ createdAt: -1 })
       .limit(100);
 

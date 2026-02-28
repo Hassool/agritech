@@ -47,6 +47,10 @@ export async function POST(req) {
       species, locationName, soilType, irrigationMethod, plantedDate, description,
       height, width, healthStatus, leafCondition, notes, images
     } = await req.json();
+
+    if ((height && parseFloat(height) <= 0) || (width && parseFloat(width) <= 0)) {
+      return NextResponse.json({ message: "Height and width must be positive" }, { status: 400 });
+    }
     
     await connectDB();
 

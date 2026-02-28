@@ -19,5 +19,5 @@ export default withAuth(
 );
 
 export const config = {
-  matcher: ["/dashboard/:path*", "/scan", "/history"],
+  matcher: ["/((?!api/auth|login|register|_next/static|_next/image|favicon.ico).*)"],
 };

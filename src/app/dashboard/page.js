@@ -2,8 +2,9 @@
 
 import { useState, useEffect } from "react";
 import Link from "next/link";
-import { Plus, BarChart3, Database, ChevronRight, Loader2, ArrowUpRight, Users, UserPlus, Shield, Trash2, UserMinus, Eye } from "lucide-react";
+import { Plus, BarChart3, Database, ChevronRight, Loader2, ArrowUpRight, Users, UserPlus, Shield, Trash2, UserMinus, Eye, User as UserIcon } from "lucide-react";
 import { useLanguage } from "@/lib/LanguageContext";
+import ImageUpload from "@/components/ImageUpload";
 
 import TreeCard from "@/components/TreeCard";
 
@@ -41,6 +42,16 @@ export default function DashboardPage() {
 
   const handleTreeSubmit = async (e) => {
     e.preventDefault();
+    
+    if (formData.height && parseFloat(formData.height) <= 0) {
+      alert(t("mustBePositive"));
+      return;
+    }
+    if (formData.width && parseFloat(formData.width) <= 0) {
+      alert(t("mustBePositive"));
+      return;
+    }
+
     setSubmitting(true);
     try {
       const res = await fetch("/api/trees", {
@@ -226,6 +237,8 @@ export default function DashboardPage() {
                 <label className="text-[10px] font-bold text-gray-400 uppercase tracking-widest ml-1">{t("heightCm")}</label>
                 <input
                   type="number"
+                  min="0.1"
+                  step="0.1"
                   className="w-full px-4 py-3 bg-gray-50 border border-forest-100 rounded-xl focus:ring-2 focus:ring-forest-500 outline-none transition-all text-sm"
                   placeholder="0"
                   value={formData.height}
@@ -236,6 +249,8 @@ export default function DashboardPage() {
                 <label className="text-[10px] font-bold text-gray-400 uppercase tracking-widest ml-1">{t("widthCm")}</label>
                 <input
                   type="number"
+                  min="0.1"
+                  step="0.1"
                   className="w-full px-4 py-3 bg-gray-50 border border-forest-100 rounded-xl focus:ring-2 focus:ring-forest-500 outline-none transition-all text-sm"
                   placeholder="0"
                   value={formData.width}
@@ -275,6 +290,13 @@ export default function DashboardPage() {
                 onChange={e => setFormData({...formData, notes: e.target.value})}
               />
             </div>
+            <div className="space-y-1">
+              <label className="text-[10px] font-bold text-gray-400 uppercase tracking-widest ml-1">{t("uploadPhotos")}</label>
+              <ImageUpload 
+                images={formData.images} 
+                onUpload={(urls) => setFormData({...formData, images: urls})}
+              />
+            </div>
           </div>
 
           <button
@@ -288,46 +310,70 @@ export default function DashboardPage() {
       )}
 
 
-      <div className="flex bg-gray-50 p-1.5 rounded-2xl border border-forest-100 max-w-fit mx-auto">
+      <div className="flex bg-gray-50/80 backdrop-blur-sm p-1.5 rounded-[1.5rem] border border-forest-100 w-full max-w-md mx-auto justify-between items-center shadow-inner relative overflow-hidden">
         <button
           onClick={() => setActiveTab("trees")}
-          className={`h-11 px-4 rounded-xl text-sm font-bold transition-all flex items-center justify-center gap-2 ${
-            activeTab === "trees" ? "bg-white text-forest-700 shadow-sm border border-forest-50" : "text-gray-400 hover:text-forest-600 w-12"
+          className={`h-11 transition-all duration-300 flex items-center justify-center gap-2 rounded-[1.1rem] ${
+            activeTab === "trees" 
+              ? "flex-[2] bg-white text-forest-700 shadow-sm border border-forest-50 px-4" 
+              : "flex-1 text-gray-400 hover:text-forest-600"
           }`}
           title={t("inventory")}
         >
-          <Database size={18} />
-          {activeTab === "trees" && <span>{t("inventory")}</span>}
+          <Database size={20} strokeWidth={activeTab === "trees" ? 2.5 : 2} />
+          {activeTab === "trees" && <span className="text-xs font-black uppercase tracking-tight truncate">{t("inventory")}</span>}
         </button>
+
         <button
           onClick={() => setActiveTab("stats")}
-          className={`h-11 px-4 rounded-xl text-sm font-bold transition-all flex items-center justify-center gap-2 ${
-            activeTab === "stats" ? "bg-white text-forest-700 shadow-sm border border-forest-50" : "text-gray-400 hover:text-forest-600 w-12"
+          className={`h-11 transition-all duration-300 flex items-center justify-center gap-2 rounded-[1.1rem] ${
+            activeTab === "stats" 
+              ? "flex-[2] bg-white text-forest-700 shadow-sm border border-forest-50 px-4" 
+              : "flex-1 text-gray-400 hover:text-forest-600"
           }`}
           title={t("analytics")}
         >
-          <BarChart3 size={18} />
-          {activeTab === "stats" && <span>{t("analytics")}</span>}
+          <BarChart3 size={20} strokeWidth={activeTab === "stats" ? 2.5 : 2} />
+          {activeTab === "stats" && <span className="text-xs font-black uppercase tracking-tight truncate">{t("analytics")}</span>}
         </button>
+
         <button
           onClick={() => setActiveTab("users")}
-          className={`h-11 px-4 rounded-xl text-sm font-bold transition-all flex items-center justify-center gap-2 ${
-            activeTab === "users" ? "bg-white text-forest-700 shadow-sm border border-forest-50" : "text-gray-400 hover:text-forest-600 w-12"
+          className={`h-11 transition-all duration-300 flex items-center justify-center gap-2 rounded-[1.1rem] ${
+            activeTab === "users" 
+              ? "flex-[2] bg-white text-forest-700 shadow-sm border border-forest-50 px-4" 
+              : "flex-1 text-gray-400 hover:text-forest-600"
           }`}
           title={t("community")}
         >
-          <Users size={18} />
-          {activeTab === "users" && <span>{t("community")}</span>}
+          <Users size={20} strokeWidth={activeTab === "users" ? 2.5 : 2} />
+          {activeTab === "users" && <span className="text-xs font-black uppercase tracking-tight truncate">{t("community")}</span>}
         </button>
+
         <button
           onClick={() => setActiveTab("traffic")}
-          className={`h-11 px-4 rounded-xl text-sm font-bold transition-all flex items-center justify-center gap-2 ${
-            activeTab === "traffic" ? "bg-white text-forest-700 shadow-sm border border-forest-50" : "text-gray-400 hover:text-forest-600 w-12"
+          className={`h-11 transition-all duration-300 flex items-center justify-center gap-2 rounded-[1.1rem] ${
+            activeTab === "traffic" 
+              ? "flex-[2] bg-white text-forest-700 shadow-sm border border-forest-50 px-4" 
+              : "flex-1 text-gray-400 hover:text-forest-600"
           }`}
           title={t("traffic")}
         >
-          <Eye size={18} />
-          {activeTab === "traffic" && <span>{t("traffic")}</span>}
+          <Eye size={20} strokeWidth={activeTab === "traffic" ? 2.5 : 2} />
+          {activeTab === "traffic" && <span className="text-xs font-black uppercase tracking-tight truncate">{t("traffic")}</span>}
+        </button>
+
+        <button
+          onClick={() => setActiveTab("profile")}
+          className={`h-11 transition-all duration-300 flex items-center justify-center gap-2 rounded-[1.1rem] ${
+            activeTab === "profile" 
+              ? "flex-[2] bg-white text-forest-700 shadow-sm border border-forest-50 px-4" 
+              : "flex-1 text-gray-400 hover:text-forest-600"
+          }`}
+          title={t("profile")}
+        >
+          <UserIcon size={20} strokeWidth={activeTab === "profile" ? 2.5 : 2} />
+          {activeTab === "profile" && <span className="text-xs font-black uppercase tracking-tight truncate">{t("profile")}</span>}
         </button>
       </div>
 
@@ -343,7 +389,6 @@ export default function DashboardPage() {
           </div>
         </div>
       ) : activeTab === "stats" ? (
-
         <div className="space-y-6">
           <div className="grid grid-cols-2 gap-4">
             <div className="bg-white border border-forest-100 p-4 rounded-3xl space-y-1 shadow-sm">
@@ -392,7 +437,6 @@ export default function DashboardPage() {
           <div className="bg-white border border-forest-100 rounded-3xl overflow-hidden shadow-sm">
              {analytics.length > 0 ? (
                <div className="divide-y divide-forest-50">
-                 {/* Reusing analytics for top trees and linking to detailed logs */}
                  {analytics.slice(0, 5).map((item) => (
                    <div key={item._id} className="p-4 flex items-center justify-between hover:bg-gray-50/50 transition-colors">
                      <div className="flex items-center gap-3">
@@ -422,7 +466,7 @@ export default function DashboardPage() {
              )}
           </div>
         </div>
-      ) : (
+      ) : activeTab === "users" ? (
         <div className="space-y-4">
           <div className="flex items-center justify-between px-1">
             <span className="text-xs font-bold uppercase tracking-widest text-gray-500">{t("globalCommunity")} ({users.length})</span>
@@ -432,7 +476,7 @@ export default function DashboardPage() {
               <div key={u._id} className="bg-white border border-forest-100 p-4 rounded-2xl flex items-center justify-between shadow-sm">
                 <div className="flex items-center gap-3">
                   <div className="h-10 w-10 rounded-full bg-forest-50 flex items-center justify-center text-forest-600 shrink-0 overflow-hidden font-bold">
-                    {u.image ? <img src={u.image} alt={u.name} className="w-full h-full object-cover" /> : u.name[0]}
+                    {u.name[0]}
                   </div>
                   <div>
                     <div className="flex items-center gap-2">
@@ -466,6 +510,25 @@ export default function DashboardPage() {
               </div>
             ))}
           </div>
+        </div>
+      ) : (
+        <div className="space-y-6 animate-in fade-in duration-300">
+           <div className="bg-white border border-forest-100 rounded-[2.5rem] p-8 text-center space-y-4 shadow-sm">
+              <div className="h-20 w-20 bg-forest-50 rounded-3xl mx-auto flex items-center justify-center text-forest-600">
+                 <UserIcon size={40} />
+              </div>
+              <div className="space-y-1">
+                 <h3 className="text-xl font-bold text-forest-900">{t("manageYourAccount")}</h3>
+                 <p className="text-sm text-gray-500">{t("botanicalContributionsUpdated")}</p>
+              </div>
+              <Link 
+                href="/account"
+                className="inline-flex items-center gap-2 px-6 py-3 bg-forest-600 text-white rounded-2xl font-bold hover:bg-forest-700 transition-all shadow-md active:scale-95"
+              >
+                {t("account")}
+                <ArrowUpRight size={18} />
+              </Link>
+           </div>
         </div>
       )}
 

@@ -7,6 +7,8 @@ export const translations = {
     history: "Historique",
     admin: "Admin",
     account: "Compte",
+    profile: "Profil",
+    manageYourAccount: "Gérer votre compte",
     signOut: "Déconnexion",
 
     // Home Page
@@ -25,7 +27,7 @@ export const translations = {
 
     // Dashboard
     adminHub: "Centre d'Administration",
-    managingGlobalData: "Gestion des données agricoles mondiales",
+    managingGlobalData: "Gestion des données agricoles",
     registerNewPlant: "Enregistrer une Nouvelle Plante",
     speciesName: "Espèce / Nom",
     location: "Emplacement",
@@ -86,6 +88,9 @@ export const translations = {
     register: "S'inscrire",
     alreadyHaveAccount: "Vous avez déjà un compte ?",
     loginNow: "Connectez-vous maintenant",
+    passwordTooShort: "Le mot de passe doit contenir au moins 8 caractères",
+    passwordNoNumber: "Le mot de passe doit contenir au moins un chiffre",
+    registrationSuccess: "Compte créé ! Connexion en cours...",
 
     // Tree Page / Visit Page
     growthHistory: "Historique de Croissance",
@@ -110,6 +115,9 @@ export const translations = {
     // Account
     myProfile: "Mon Profil",
     updateProfile: "Mettre à jour le Profil",
+    yourAccount: "Votre Compte",
+    personalizeProfile: "Personnalisez votre profil botanique",
+    botanicalContributionsUpdated: "Vos contributions botaniques sur la plateforme seront automatiquement mises à jour avec vos nouveaux détails.",
     name: "Nom",
     email: "Email",
     saveChanges: "Enregistrer les modifications",
@@ -139,6 +147,7 @@ export const translations = {
     uploadPhotos: "Télécharger des Photos",
     vibrantGreen: "Vert éclatant, etc.",
     notesPlaceholder: "Notes sur l'état actuel...",
+    mustBePositive: "La valeur doit être supérieure à 0",
 
     // Comments
     discussion: "Discussion",

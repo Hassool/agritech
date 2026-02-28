@@ -102,11 +102,7 @@ export default function AdminVisitsPage() {
                     <td className="px-6 py-4">
                       <div className="flex items-center gap-2">
                         <div className="h-7 w-7 bg-gray-100 rounded-full flex items-center justify-center text-gray-400 overflow-hidden shrink-0 border border-gray-200">
-                           {visit.user?.image ? (
-                             <img src={visit.user.image} alt={visit.user.name} className="w-full h-full object-cover" />
-                           ) : (
-                             <User size={14} />
-                           )}
+                           <User size={14} />
                         </div>
                         <div>
                           <p className="text-xs font-bold text-gray-700">{visit.user?.name || t("guestUser")}</p>

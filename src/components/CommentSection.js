@@ -245,11 +245,7 @@ function TopLevelComment({ comment, replies, session, replyTo, setReplyTo, onDel
       {/* Main comment */}
       <div className="flex gap-3 group">
         <div className="h-10 w-10 shrink-0 rounded-full bg-forest-50 border border-forest-100 flex items-center justify-center overflow-hidden">
-          {comment.user?.image ? (
-            <img src={comment.user.image} alt={comment.user.name} className="w-full h-full object-cover" />
-          ) : (
-            <UserIcon size={20} className="text-forest-400" />
-          )}
+           <UserIcon size={20} className="text-forest-400" />
         </div>
         <div className="flex-1 min-w-0 space-y-0.5">
           <div className="flex items-center justify-between">
@@ -350,11 +346,7 @@ function ReplyComment({ comment, session, onDelete, getInstantLabel }) {
   return (
     <div className="flex gap-2.5 group py-1">
       <div className="h-7 w-7 shrink-0 rounded-full bg-forest-50 border border-forest-100 flex items-center justify-center overflow-hidden">
-        {comment.user?.image ? (
-          <img src={comment.user.image} alt={comment.user.name} className="w-full h-full object-cover" />
-        ) : (
-          <UserIcon size={14} className="text-forest-400" />
-        )}
+         <UserIcon size={14} className="text-forest-400" />
       </div>
       <div className="flex-1 min-w-0 space-y-0.5">
         <div className="flex items-center justify-between">

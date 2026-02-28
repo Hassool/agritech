@@ -86,6 +86,12 @@ export default function TreeDetailPage() {
 
   const handleInstantSubmit = async (e) => {
     e.preventDefault();
+
+    if (parseFloat(instantFormData.height) <= 0 || parseFloat(instantFormData.width) <= 0) {
+      alert(t("mustBePositive"));
+      return;
+    }
+
     setSubmittingInstant(true);
     try {
       const res = await fetch(`/api/trees/${id}/instants`, {
@@ -165,13 +171,13 @@ export default function TreeDetailPage() {
 
       {/* Actions */}
       <div className="flex flex-col sm:flex-row gap-4">
-        <button onClick={handleExport} className="flex-1 flex items-center justify-center gap-2 py-3 bg-forest-50 border border-forest-100 rounded-xl text-forest-700 font-bold uppercase tracking-wider text-xs hover:bg-forest-100 transition-all">
-          <FileSpreadsheet size={18} />
-          {t("exportGrowthData")}
-        </button>
         
         {isAdmin && (
           <>
+            <button onClick={handleExport} className="flex-1 flex items-center justify-center gap-2 py-3 bg-forest-50 border border-forest-100 rounded-xl text-forest-700 font-bold uppercase tracking-wider text-xs hover:bg-forest-100 transition-all">
+              <FileSpreadsheet size={18} />
+              {t("exportGrowthData")}
+            </button>
             <button 
               onClick={() => setShowInstantModal(true)}
               className="flex-1 flex items-center justify-center gap-2 py-3 bg-forest-600 hover:bg-forest-700 rounded-xl text-white font-bold uppercase tracking-wider text-xs transition-all shadow-md"
@@ -208,6 +214,8 @@ export default function TreeDetailPage() {
                   <label className="text-[10px] font-bold text-gray-400 uppercase ml-1">{t("heightCm")}</label>
                   <input
                     type="number"
+                    min="0.1"
+                    step="0.1"
                     className="w-full px-4 py-3 bg-gray-50 border border-forest-100 rounded-xl outline-none"
                     value={instantFormData.height}
                     onChange={e => setInstantFormData({...instantFormData, height: e.target.value})}
@@ -218,6 +226,8 @@ export default function TreeDetailPage() {
                   <label className="text-[10px] font-bold text-gray-400 uppercase ml-1">{t("widthCm")}</label>
                   <input
                     type="number"
+                    min="0.1"
+                    step="0.1"
                     className="w-full px-4 py-3 bg-gray-50 border border-forest-100 rounded-xl outline-none"
                     value={instantFormData.width}
                     onChange={e => setInstantFormData({...instantFormData, width: e.target.value})}

@@ -16,9 +16,9 @@ export default function HistoryPage() {
     const fetchHistory = async () => {
       setLoading(true);
       try {
-        const res = await fetch("/api/trees");
+        const res = await fetch("/api/history");
         const data = await res.json();
-        setHistory(data.slice(0, 5));
+        setHistory(data);
       } catch (error) {
         console.error("History fetch error:", error);
       } finally {
@@ -43,17 +43,17 @@ export default function HistoryPage() {
 
       <div className="space-y-6">
         {history.length > 0 ? (
-          history.map((tree) => (
-            <div key={tree._id} className="relative">
+          history.map((visit) => (
+            <div key={visit._id} className="relative">
               <div className="absolute -left-2 top-0 bottom-0 w-0.5 bg-forest-100 flex flex-col items-center">
                  <div className="h-4 w-4 rounded-full bg-white border-2 border-forest-500 -mt-1 shadow-sm" />
               </div>
               <div className="ml-4 space-y-2">
                 <div className="flex items-center text-[10px] font-bold text-forest-600 uppercase tracking-widest gap-2">
                    <Clock size={12} />
-                   {t("justNow")}
+                   {new Date(visit.createdAt).toLocaleDateString()} {new Date(visit.createdAt).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })}
                 </div>
-                <TreeCard tree={tree} />
+                <TreeCard tree={visit.tree} />
               </div>
             </div>
           ))

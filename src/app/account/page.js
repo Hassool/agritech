@@ -2,11 +2,13 @@
 
 import { useState, useEffect } from "react";
 import { useSession } from "next-auth/react";
-import { User, Mail, Shield, Camera, Loader2, CheckCircle2, AlertCircle } from "lucide-react";
-import ImageUpload from "@/components/ImageUpload";
+import { User, Mail, Shield, Loader2, CheckCircle2, AlertCircle } from "lucide-react";
+
+import { useLanguage } from "@/lib/LanguageContext";
 
 export default function AccountPage() {
   const { data: session, update } = useSession();
+  const { t } = useLanguage();
   const [formData, setFormData] = useState({
     name: "",
     image: ""
@@ -18,8 +20,7 @@ export default function AccountPage() {
   useEffect(() => {
     if (session?.user) {
       setFormData({
-        name: session.user.name || "",
-        image: session.user.image || ""
+        name: session.user.name || ""
       });
       setLoading(false);
     }
@@ -44,8 +45,7 @@ export default function AccountPage() {
           ...session,
           user: {
             ...session.user,
-            name: updatedUser.name,
-            image: updatedUser.image
+            name: updatedUser.name
           }
         });
         setStatus({ type: "success", message: "Profile updated successfully!" });
@@ -70,30 +70,16 @@ export default function AccountPage() {
   return (
     <div className="max-w-xl mx-auto space-y-8 mt-16 animate-in fade-in duration-500 pb-12">
       <div className="space-y-2">
-        <h1 className="text-3xl font-extrabold text-forest-900">Your Account</h1>
-        <p className="text-sm text-gray-600">Personalize your botanical profile</p>
+        <h1 className="text-3xl font-extrabold text-forest-900">{t("yourAccount")}</h1>
+        <p className="text-sm text-gray-600">{t("personalizeProfile")}</p>
       </div>
 
       <div className="bg-white border border-forest-100 rounded-[2.5rem] p-8 shadow-xl shadow-forest-50/50 space-y-8">
         <div className="flex flex-col items-center gap-4">
           <div className="relative group">
-            <div className="h-32 w-32 rounded-full bg-forest-50 border-4 border-white shadow-lg overflow-hidden flex items-center justify-center text-forest-600 font-bold text-4xl">
-              {formData.image ? (
-                <img src={formData.image} alt={formData.name} className="w-full h-full object-cover" />
-              ) : (
-                formData.name[0]
-              )}
+            <div className="h-32 w-32 rounded-full bg-forest-50 border-4 border-white shadow-lg flex items-center justify-center text-forest-600 font-bold text-4xl">
+               {formData.name[0]}
             </div>
-            <div className="absolute bottom-0 right-0 p-2 bg-forest-600 text-white rounded-full shadow-md">
-              <Camera size={18} />
-            </div>
-          </div>
-          
-          <div className="w-full">
-            <ImageUpload 
-              onUpload={(url) => setFormData({ ...formData, image: url })}
-              label="Change Profile Picture"
-            />
           </div>
         </div>
 
@@ -151,7 +137,7 @@ export default function AccountPage() {
 
       <div className="px-4 text-center">
         <p className="text-[10px] text-gray-400 font-medium leading-relaxed italic">
-          Your botanical contributions across the platform will be updated with your new details automatically.
+          {t("botanicalContributionsUpdated")}
         </p>
       </div>
     </div>

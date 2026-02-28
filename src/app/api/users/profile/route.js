@@ -10,12 +10,12 @@ export async function PATCH(req) {
       return NextResponse.json({ message: "Unauthorized" }, { status: 401 });
     }
 
-    const { name, image } = await req.json();
+    const { name } = await req.json();
     await connectDB();
 
     const user = await User.findByIdAndUpdate(
       sessionUser.id,
-      { name, image },
+      { name },
       { new: true }
     ).select("-password");
 

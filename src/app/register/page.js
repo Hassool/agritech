@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import { signIn } from "next-auth/react";
 import { useRouter } from "next/navigation";
 import Link from "next/link";
 import { Leaf } from "lucide-react";
@@ -20,6 +21,18 @@ export default function RegisterPage() {
     setLoading(true);
     setError("");
 
+    if (password.length < 8) {
+      setError(t("passwordTooShort"));
+      setLoading(false);
+      return;
+    }
+
+    if (!/\d/.test(password)) {
+      setError(t("passwordNoNumber"));
+      setLoading(false);
+      return;
+    }
+
     try {
       const res = await fetch("/api/auth/register", {
         method: "POST",
@@ -32,7 +45,19 @@ export default function RegisterPage() {
       if (!res.ok) {
         setError(data.message || "Registration failed");
       } else {
-        router.push("/login");
+        // Auto-login after successful registration
+        const signInRes = await signIn("credentials", {
+          redirect: false,
+          email,
+          password,
+        });
+
+        if (signInRes.error) {
+          setError(signInRes.error);
+        } else {
+          router.push("/");
+          router.refresh();
+        }
       }
     } catch (err) {
       setError("An unexpected error occurred");

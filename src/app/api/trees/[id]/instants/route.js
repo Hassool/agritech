@@ -24,6 +24,11 @@ export async function POST(req, { params }) {
     }
 
     const data = await req.json();
+
+    if (parseFloat(data.height) <= 0 || parseFloat(data.width) <= 0) {
+      return NextResponse.json({ message: "Height and width must be positive" }, { status: 400 });
+    }
+
     await connectDB();
 
     const instant = await Instant.create({

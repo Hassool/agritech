@@ -15,6 +15,20 @@ export async function POST(req) {
       );
     }
 
+    if (password.length < 8) {
+      return NextResponse.json(
+        { message: "Password must be at least 8 characters long" },
+        { status: 400 }
+      );
+    }
+
+    if (!/\d/.test(password)) {
+      return NextResponse.json(
+        { message: "Password must contain at least one number" },
+        { status: 400 }
+      );
+    }
+
     await connectDB();
 
     const existingUser = await User.findOne({ email });
