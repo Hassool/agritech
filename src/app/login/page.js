@@ -43,7 +43,8 @@ function LoginForm() {
   };
 
   return (
-    <div className="flex flex-col items-center justify-center min-h-[80vh] animate-in fade-in duration-500">
+    // Full-screen fixed overlay sitting above everything
+    <div className="fixed inset-0 z-[9999] flex items-center justify-center bg-black/40 backdrop-blur-sm animate-in fade-in duration-500">
       <div className="w-full max-w-md space-y-8 bg-white p-8 rounded-3xl border border-forest-100 shadow-xl">
         <div className="text-center">
           <div className="mx-auto h-12 w-12 rounded-full bg-forest-50 flex items-center justify-center mb-4">
@@ -52,7 +53,6 @@ function LoginForm() {
           <h2 className="text-3xl font-extrabold text-forest-900">{t("welcomeBack")}</h2>
           <p className="mt-2 text-sm text-gray-500">{t("signInToMonitor")}</p>
         </div>
-
 
         <form className="mt-8 space-y-6" onSubmit={handleSubmit}>
           {error && (
@@ -84,7 +84,6 @@ function LoginForm() {
                 onChange={(e) => setPassword(e.target.value)}
               />
             </div>
-
           </div>
 
           <button
@@ -95,7 +94,6 @@ function LoginForm() {
             {loading ? t("signingIn") : t("signIn")}
           </button>
 
-
           <div className="text-center">
             <p className="text-sm text-gray-500">
               {t("dontHaveAccount")}{" "}
@@ -104,7 +102,6 @@ function LoginForm() {
               </Link>
             </p>
           </div>
-
         </form>
       </div>
     </div>
@@ -114,7 +111,8 @@ function LoginForm() {
 export default function LoginPage() {
   return (
     <Suspense fallback={
-      <div className="flex items-center justify-center min-h-[80vh]">
+      // Fallback also uses fixed overlay with same z-index
+      <div className="fixed inset-0 z-[9999] flex items-center justify-center bg-black/40 backdrop-blur-sm">
         <div className="animate-spin rounded-full h-12 w-12 border-t-2 border-b-2 border-forest-600"></div>
       </div>
     }>
